@@ -122,8 +122,7 @@ public class MainActivity extends Activity {
                 int nova = codigo(t);
                 if (t != null && u != null && nova > BuildConfig.VERSION_CODE) {
                     new AlertDialog.Builder(this)
-                        .setTitle("Saiu versão nova 🐟")
-                        .setMessage("Pescado " + t + " está disponível. Seus dados continuam aqui.")
+                        .setMessage("Nova atualização disponível.")
                         .setPositiveButton("Atualizar", (d, w) -> baixarApk(u))
                         .setNegativeButton("Depois", null).show();
                 } else if (manual) {
