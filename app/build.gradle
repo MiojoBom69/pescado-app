@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+def runN = (System.getenv('GITHUB_RUN_NUMBER') ?: '0') as int
+def ksPath = System.getenv('PESCADO_KS')
+android {
+    namespace 'app.pescado'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'app.pescado'
+        minSdk 24
+        targetSdk 34
+        versionCode 100 + runN
+        versionName "2.${runN}"
+        buildConfigField 'String', 'REPO', "\"${System.getenv('GITHUB_REPOSITORY') ?: 'MiojoBom69/pescado'}\""
+    }
+    buildFeatures { buildConfig true }
+    if (ksPath) {
+        signingConfigs {
+            fixa {
+                storeFile file(ksPath)
+                storePassword System.getenv('PESCADO_KS_PASS')
+                keyAlias 'pescado'
+                keyPassword System.getenv('PESCADO_KS_PASS')
+            }
+        }
+        buildTypes { debug { signingConfig signingConfigs.fixa } }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.core:core:1.12.0'
+}
