@@ -316,7 +316,8 @@ $('fx').onclick=close;$('shade').onclick=e=>{if(e.target.id==='shade')close()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('shade3').classList.remove('on');if($('shade').classList.contains('on')||$('shade2').classList.contains('on')){close();closeG()}else if(LISTO)closeL();else if(POTO)closeP();else closeB()}});
 $('add').onclick=()=>open(null,'in');$('addout').onclick=()=>open(null,'out');
 const ROOT=document.documentElement,THM0=ROOT.getAttribute('data-theme');let THM='auto';try{THM=localStorage.getItem('pescado.tema')||'auto'}catch(e){}
-const applyThm=()=>{if(THM==='auto'){if(THM0)ROOT.setAttribute('data-theme',THM0);else ROOT.removeAttribute('data-theme')}else ROOT.setAttribute('data-theme',THM)};applyThm();
+const barras=()=>{if(typeof PescadoNative==='undefined'||!PescadoNative.barras)return;requestAnimationFrame(()=>{try{const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number),hx='#'+m.slice(0,3).map(x=>x.toString(16).padStart(2,'0')).join(''),lum=(m[0]*299+m[1]*587+m[2]*114)/1000;PescadoNative.barras(hx,lum<128)}catch(e){}})};
+const applyThm=()=>{if(THM==='auto'){if(THM0)ROOT.setAttribute('data-theme',THM0);else ROOT.removeAttribute('data-theme')}else ROOT.setAttribute('data-theme',THM);barras()};applyThm();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',barras)}catch(e){}
 new MutationObserver(()=>{if(THM!=='auto'&&ROOT.getAttribute('data-theme')!==THM)ROOT.setAttribute('data-theme',THM)}).observe(ROOT,{attributes:true,attributeFilter:['data-theme']});
 $('cfgb').onclick=()=>{document.querySelector(`input[name=thm][value=${THM}]`).checked=true;$('cfhide').checked=HIDE;$('shade3').classList.add('on')};
 $('thm').onchange=e=>{THM=e.target.value;try{localStorage.setItem('pescado.tema',THM)}catch(e2){}applyThm()};

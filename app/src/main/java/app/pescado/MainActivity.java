@@ -80,6 +80,23 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String versao() { return BuildConfig.VERSION_NAME; }
         @JavascriptInterface public void atualizar() { runOnUiThread(() -> checarAtualizacao(true)); }
         @JavascriptInterface public void salvarBackup(String json) { new Thread(() -> gravarBackup(json)).start(); }
+        @JavascriptInterface public void barras(String cor, boolean escuro) { runOnUiThread(() -> pintarBarras(cor, escuro)); }
+    }
+
+    // ---------- Barras do sistema na cor do tema ----------
+    private void pintarBarras(String cor, boolean escuro) {
+        try {
+            int c = android.graphics.Color.parseColor(cor);
+            android.view.Window w = getWindow();
+            w.setStatusBarColor(c);
+            w.setNavigationBarColor(c);
+            web.setBackgroundColor(c);
+            android.view.View d = w.getDecorView();
+            int f = d.getSystemUiVisibility();
+            int claro = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            if (Build.VERSION.SDK_INT >= 26) claro |= android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            d.setSystemUiVisibility(escuro ? (f & ~claro) : (f | claro));
+        } catch (Exception e) { }
     }
 
     // ---------- Atualização ----------
