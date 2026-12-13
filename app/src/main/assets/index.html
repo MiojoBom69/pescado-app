@@ -316,7 +316,7 @@ function mdonut(by,force){const ent=Object.entries(by).filter(x=>x[1]>0).sort((a
   const dk=getComputedStyle(document.body).color.match(/\d+/)[0]>128,key=JSON.stringify(ent)+dk;
   if(key===DNK&&!force)return;const first=!DNK;DNK=key;
   let body;if(!S)body=`<path d="${arc(0,2*Math.PI-.001,30,48)}" fill="var(--line)"/>`;
-  else{const g=ent.length>1?.11:0;let a=-Math.PI/2;body=ent.map(([c,v],i)=>{const sw=v/S*2*Math.PI,a0=a+g/2,a1=a+Math.max(sw-g/2,g/2+.02);a+=sw;let col=DPAL[i%DPAL.length];if(col==='#1b1b1b'&&dk)col='#fdfdfd';
+  else{const g=ent.length>1?.11:0;let a=-Math.PI/2;body=ent.map(([c,v],i)=>{const sw=v/S*2*Math.PI,a0=a+g/2,a1=a+Math.max(sw-g/2,g/2+.02);a+=sw;const col=cinfo(c,'out')[1];
     return `<path d="${ent.length>1?arc(a0,a1,30,48):arc(0,2*Math.PI-.001,30,48)}" fill="${col}" stroke="${col}" stroke-width="3" stroke-linejoin="round" style="--i:${i}"><title>${h(c)}: ${brl(v)}</title></path>`}).join('')}
   el.innerHTML=`<svg viewBox="0 0 100 100">${body}</svg>`;
   if(first||force||S){el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}}
@@ -596,7 +596,7 @@ function fillBurst(c){const [y,m]=VIEW.split('-');const rs=T.filter(t=>t.tp==='o
   const tot=rs.reduce((a,t)=>a+t.v,0),all=T.filter(t=>t.tp==='out'&&t.d.startsWith(VIEW)).reduce((a,t)=>a+t.v,0);
   const pv=T.filter(t=>t.tp==='out'&&t.cat===c&&t.d.startsWith(addM(VIEW,-1))).reduce((a,t)=>a+t.v,0),imp=rs.filter(t=>t.imp).reduce((a,t)=>a+t.v,0);
   const pm=MES[addM(VIEW,-1).slice(5)-1];
-  $('burst').innerHTML=`<div class="in2"><div class="bhead">${icon(c,'out')}<h3>${h(c)}</h3><button class="ib" id="bx" aria-label="Fechar">✕</button></div>
+  $('burst').innerHTML=`<div class="in2"><div class="bhead">${icon(c,'out')}<h3>${h(c)}</h3><button class="fab rnd minus" id="bmin" aria-label="Lançar despesa em ${h(c)}">−</button><button class="ib" id="bx" aria-label="Fechar">✕</button></div>
   <div class="facts"><div>Em ${MES[m-1]}<strong>${brl(tot)}</strong></div><div>Das despesas do mês<strong>${all?Math.round(tot/all*100):0}%</strong></div>
   <div>Em ${pm}<strong>${brl(pv)}</strong></div><div>Lançamentos<strong>${rs.length}</strong></div>${imp?`<div>Por impulso<strong class="out">${brl(imp)}</strong></div>`:''}${C.sal>0&&tot?`<div>Em tempo de trabalho<strong>${Math.round(tot/(C.sal/C.hrs))} h</strong></div>`:''}</div>
   ${rs.length?'<ul>'+rs.map(t=>`<li data-id="${h(t.id)}">${icon(t.cat,t.tp)}<div class="desc">${h(t.desc||t.cat)}<small>${t.imp?'<span class="tag" style="margin:0 6px 0 0">impulso</span>':''}${t.d.slice(8)} ${MES[m-1].slice(0,3)}</small></div><div class="val out">− ${brl(t.v)}</div></li>`).join('')+'</ul>':'<div class="empty">Nada nessa categoria neste mês.</div>'}</div>`}
@@ -605,7 +605,7 @@ $('cats').onclick=e=>{const b=e.target.closest('.ball');if(!b)return;const r=b.q
   burst.style.setProperty('--x',r.left+r.width/2+'px');burst.style.setProperty('--y',r.top+r.height/2+'px');
   OPEN=b.dataset.c;fillBurst(OPEN);burst.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>requestAnimationFrame(()=>burst.classList.add('on')))};
 const closeB=()=>{if(!OPEN)return;OPEN=null;burst.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{if(!OPEN)burst.hidden=true},matchMedia('(prefers-reduced-motion: reduce)').matches?0:450)};
-burst.onclick=e=>{if(e.target.closest('#bx'))return closeB();const li=e.target.closest('li');if(li)open(T.find(t=>t.id===li.dataset.id))};
+burst.onclick=e=>{if(e.target.closest('#bx'))return closeB();if(e.target.closest('#bmin')){open(null,'out');const rb=[...document.querySelectorAll('input[name=cat]')].find(x=>x.value===OPEN);if(rb){rb.checked=true;donut()}setTimeout(()=>$('fv').focus(),60);return}const li=e.target.closest('li');if(li)open(T.find(t=>t.id===li.dataset.id))};
 $('list').onclick=e=>{const li=e.target.closest('li');if(li)open(T.find(t=>t.id===li.dataset.id))};
 
 function saveC(){try{localStorage.setItem(LC,JSON.stringify(C))}catch(e){}clearTimeout(timer);timer=setTimeout(flush,600);nbk()}
