@@ -55,16 +55,10 @@ li:first-child{border-top:0}li:hover{background:color-mix(in srgb,var(--line) 35
 .pick label:nth-child(3n+1){transform:rotate(-2deg)}.pick label:nth-child(3n){transform:rotate(2deg)}
 .pick label .ic{background:none;box-shadow:none;width:34px;height:34px;color:inherit}.pick label .ic svg{width:28px;height:28px}
 .pick input{position:absolute;opacity:0;pointer-events:none}.pick label:has(input:checked){transform:scale(1.06) rotate(0);outline:3px solid var(--ink);outline-offset:2px}.pick label:has(input:focus-visible){outline:3px solid var(--or)}
-.dnb{display:grid;justify-items:center;gap:8px;width:100%;padding:14px 12px 10px;border:0;border-radius:20px;background:var(--bg);color:var(--ink);cursor:pointer;font:15px Geist,system-ui,sans-serif}
-.dn{position:relative;width:min(210px,62vw);aspect-ratio:1}.dn>svg{width:100%;height:100%;overflow:visible}
-.dn .hole{fill:var(--card);filter:drop-shadow(0 2px 6px #0001)}
-.dn path{transform-origin:50px 50px;transition:translate .35s cubic-bezier(.34,1.56,.64,1),opacity .3s}
-.dn.go path{animation:dseg .7s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i)*70ms)}
-.dn.go>svg{animation:dspin 1s cubic-bezier(.22,1,.36,1)}
-@keyframes dseg{from{opacity:0;scale:.55}}@keyframes dspin{from{rotate:-110deg}}
-.dnb:active .dn{scale:.97}.dn{transition:scale .15s}
-.dnl{font-size:14px;color:var(--mut)}.dnl b{color:var(--ink);font-weight:600}.dnb i{font-style:normal;display:inline-block;margin-left:6px;transition:transform .3s}.dnw.op .dnb i{transform:rotate(180deg)}
-@media(prefers-reduced-motion:reduce){.dn.go path,.dn.go>svg{animation:none}}
+.dnb{display:flex;align-items:center;gap:14px;width:100%;padding:10px 12px;border:0;border-radius:18px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;font:15px Geist,system-ui,sans-serif}
+.dn{position:relative;width:92px;height:92px;flex:none}.dn>svg{width:100%;height:100%;transform:rotate(-90deg)}.dn circle{fill:none;stroke-width:11;stroke-linecap:round;transition:stroke-dasharray .5s cubic-bezier(.22,1,.36,1),opacity .3s}
+.dn .ic{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;box-shadow:none}.dn .ic svg{width:24px;height:24px}
+.dnb b{display:block;font-size:18px;font-weight:600}.dnb small{color:var(--mut);font-size:13px}.dnb i{margin-left:auto;font-style:normal;color:var(--mut);transition:transform .3s}.dnw.op .dnb i{transform:rotate(180deg)}
 .dnw .gmw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}.dnw.op .gmw{grid-template-rows:1fr}.dnw .gmore{min-height:0;overflow:hidden}
 .dnw .pick label{opacity:0;scale:.6;transition:opacity .2s,scale .4s cubic-bezier(.34,1.56,.64,1),transform .25s}.dnw.op .pick label{opacity:1;scale:1}
 .desc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.desc small{display:block;color:var(--mut);font-size:13px}
@@ -234,7 +228,7 @@ textarea{font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--
 <div class="seg"><label><input type="radio" name="tp" value="out" checked>Despesa</label><label><input type="radio" name="tp" value="in">Receita</label></div>
 <label class="f">Valor (R$)<input id="fv" inputmode="decimal" placeholder="0,00"></label>
 <label class="f">Descrição<input id="fd" maxlength="80" placeholder="Ex.: mercado, gasolina, salário"></label>
-<div class="f dnw" id="dnw">Categoria<button type="button" class="dnb" id="dnb" aria-expanded="false" aria-label="Escolher categoria"><span class="dn" id="dn"></span><span class="dnl"><b id="dncat"></b> <span id="dnsub"></span><i>⌄</i></span></button><div class="gmw"><div class="gmore"><div class="pick" id="fc"></div></div></div></div>
+<div class="f dnw" id="dnw">Categoria<button type="button" class="dnb" id="dnb" aria-expanded="false"><span class="dn" id="dn"></span><span><b id="dncat"></b><small id="dnsub">Toca pra escolher</small></span><i>⌄</i></button><div class="gmw"><div class="gmore"><div class="pick" id="fc"></div></div></div></div>
 <label class="f">Data<input type="date" id="fdt"></label>
 <label class="chk" id="fimpw"><input type="checkbox" id="fimp"><span>Foi por impulso?<small>Marca se não tava planejado. Ninguém tá olhando, seja honesto.</small></span></label>
 <div class="err" id="ferr"></div>
@@ -312,22 +306,16 @@ function render(){
 
 function fillCats(tp,sel){const L=CATS[tp].concat(sel&&!CATS[tp].includes(sel)?[sel]:[]);if(!L.includes(sel))sel=L[0];
   $('fc').innerHTML=L.map(c=>{const [,col,fg]=cinfo(c,tp);return `<label style="--c:${col};--f:${fg||'#fff'}"><input type="radio" name="cat" value="${h(c)}"${c===sel?' checked':''}>${icon(c,tp)}${h(c)}</label>`}).join('');
-  dnOpen(false);donut(true)}
+  dnOpen(false);donut()}
 function dnOpen(o){$('dnw').classList.toggle('op',o);$('dnb').setAttribute('aria-expanded',o)}
-const DPAL=['#ff4c7b','#ff7fa9','#1b1b1b','#ffb7d3','#ff6599','#ff97bc'];
-function arc(a0,a1,r0,r1){const P=(a,r)=>[(50+r*Math.cos(a)).toFixed(2),(50+r*Math.sin(a)).toFixed(2)],L=a1-a0>Math.PI?1:0,[x0,y0]=P(a0,r1),[x1,y1]=P(a1,r1),[x2,y2]=P(a1,r0),[x3,y3]=P(a0,r0);
-  return `M${x0} ${y0}A${r1} ${r1} 0 ${L} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${L} 0 ${x3} ${y3}Z`}
-function donut(anim){const tp=document.querySelector('input[name=tp]:checked').value,r=document.querySelector('input[name=cat]:checked'),sel=r?r.value:'';
+function donut(){const tp=document.querySelector('input[name=tp]:checked').value,r=document.querySelector('input[name=cat]:checked'),sel=r?r.value:'';
   const by={};for(const t of T)if(t.tp===tp&&t.d.startsWith(VIEW))by[t.cat]=(by[t.cat]||0)+t.v;
-  let ent=Object.entries(by).sort((a,b)=>b[1]-a[1]);const tot=ent.reduce((a,x)=>a+x[1],0);if(!tot)ent=CATS[tp].slice(0,6).map(c=>[c,1]);
-  const S=ent.reduce((a,x)=>a+x[1],0),dk=getComputedStyle(document.body).color.match(/\d+/)[0]>128;
-  const g=ent.length>1?.11:0;let a=-Math.PI/2;
-  const segs=ent.map(([c,v],i)=>{const sw=v/S*2*Math.PI,a0=a+g/2,a1=a+Math.max(sw-g/2,g/2+.02);a+=sw;const mid=(a0+a1)/2,on=c===sel;
-    let col=DPAL[i%DPAL.length];if(col==='#1b1b1b'&&dk)col='#fdfdfd';
-    return `<path d="${arc(a0,a1,29,48)}" fill="${col}" stroke="${col}" stroke-width="3" stroke-linejoin="round" style="--i:${i};translate:${on?(Math.cos(mid)*4).toFixed(2)+'px '+(Math.sin(mid)*4).toFixed(2)+'px':'0 0'}"/>`}).join('');
-  const dn=$('dn');dn.innerHTML=`<svg viewBox="0 0 100 100">${segs}<circle class="hole" cx="50" cy="50" r="24"/></svg>`;
-  if(anim){dn.classList.remove('go');void dn.offsetWidth;dn.classList.add('go')}
-  $('dncat').textContent=sel||'Categoria';$('dnsub').textContent=by[sel]?'· '+brl(by[sel])+' no mês':''}
+  let ent=Object.entries(by).sort((a,b)=>b[1]-a[1]);const tot=ent.reduce((a,x)=>a+x[1],0);if(!tot)ent=CATS[tp].map(c=>[c,1]);const S=ent.reduce((a,x)=>a+x[1],0);
+  const R=40,Cc=2*Math.PI*R,gap=ent.length>1?9:0;let off=0;
+  const segs=ent.map(([c,v])=>{const len=Math.max(v/S*Cc-gap,.5),o=off;off+=v/S*Cc;return `<circle r="${R}" cx="50" cy="50" stroke="${cinfo(c,tp)[1]}" stroke-dasharray="${len} ${Cc}" stroke-dashoffset="${-o}" opacity="${!sel||c===sel?1:.35}"/>`}).join('');
+  $('dn').innerHTML=`<svg viewBox="0 0 100 100">${segs}</svg>`+(sel?icon(sel,tp):'');
+  $('dncat').textContent=sel||'Categoria';
+  $('dnsub').textContent=tot?(by[sel]?brl(by[sel])+' neste mês · toca pra trocar':'Nada nela este mês · toca pra trocar'):'Toca pra trocar'}
 $('dnb').onclick=()=>dnOpen(!$('dnw').classList.contains('op'));
 $('fc').addEventListener('change',()=>{donut();setTimeout(()=>dnOpen(false),180)});
 function open(t,ntp){
