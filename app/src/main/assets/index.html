@@ -51,10 +51,10 @@ li:first-child{border-top:0}li:hover{background:color-mix(in srgb,var(--line) 35
 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:var(--f,#fff);flex:none;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 70%,#000)}.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ic.s{width:30px;height:30px;border-radius:9px}.ic.s svg{width:17px;height:17px}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:12px 8px;padding:6px 2px 4px}
-.pick label{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;aspect-ratio:1;padding:8px 4px;border-radius:16px;background:var(--c);color:var(--f,#fff);font:600 12px/1.15 Geist,system-ui,sans-serif;text-align:center;cursor:pointer;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 70%,#000);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
-.pick label:nth-child(3n+1){transform:rotate(-2deg)}.pick label:nth-child(3n){transform:rotate(2deg)}
-.pick label .ic{background:none;box-shadow:none;width:34px;height:34px;color:inherit}.pick label .ic svg{width:28px;height:28px}
-.pick input{position:absolute;opacity:0;pointer-events:none}.pick label:has(input:checked){transform:scale(1.06) rotate(0);outline:3px solid var(--ink);outline-offset:2px}.pick label:has(input:focus-visible){outline:3px solid var(--or)}
+.pick label{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;aspect-ratio:1;padding:8px 4px;border-radius:16px;background:color-mix(in srgb,var(--c) 12%,var(--card));border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));color:var(--ink);font:500 12px/1.15 Geist,system-ui,sans-serif;text-align:center;cursor:pointer;transition:background .2s,border-color .2s,scale .2s}
+
+.pick label .ic{background:none;box-shadow:none;width:34px;height:34px;color:color-mix(in srgb,var(--c) 75%,var(--ink))}.pick label .ic svg{width:28px;height:28px}
+.pick input{position:absolute;opacity:0;pointer-events:none}.pick label:has(input:checked){background:color-mix(in srgb,var(--c) 26%,var(--card));border:2.5px solid var(--c)}.pick label:has(input:focus-visible){outline:3px solid var(--or)}
 .dnb{display:flex;align-items:center;gap:14px;width:100%;padding:10px 12px;border:0;border-radius:18px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;font:15px Geist,system-ui,sans-serif}
 .dn{position:relative;width:92px;height:92px;flex:none}.dn>svg{width:100%;height:100%;transform:rotate(-90deg)}.dn circle{fill:none;stroke-width:11;stroke-linecap:round;transition:stroke-dasharray .5s cubic-bezier(.22,1,.36,1),opacity .3s}
 .dn .ic{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;box-shadow:none}.dn .ic svg{width:24px;height:24px}
@@ -75,7 +75,7 @@ form h3{margin:0;font-size:19px;font-weight:500}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg label:has(input:checked){background:var(--card);box-shadow:0 1px 4px #0002}
 .seg label:has(input[value=out]:checked){color:var(--out)}.seg label:has(input[value=in]:checked){color:var(--in)}
-.f{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.f{display:grid;gap:4px;font-size:13px;color:var(--mut)}.f[hidden]{display:none}
 input,select{font:16px Geist,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:46px;width:100%}
 #fv{font-size:28px;font-weight:700}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
@@ -144,7 +144,7 @@ textarea{font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 .sw{grid-column:1/-1;order:-1;display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px}.sw button{width:36px;height:36px;border-radius:50%;border:4px solid var(--h);background:var(--a);cursor:pointer;padding:0}.sw button.cur{outline:3px solid var(--ink);outline-offset:2px}
 
-.tl .big{font-size:clamp(26px,7.6vw,40px)}.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 12px;align-items:center}
 .dn2{width:clamp(104px,30vw,136px);aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;transition:scale .15s}.dn2:active{scale:.95}.dn2 svg{width:100%;height:100%;overflow:visible}
 .dn2 path{transform-origin:50px 50px}.dn2.go path{animation:dseg .7s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i)*70ms)}.dn2.go svg{animation:dspin 1s cubic-bezier(.22,1,.36,1)}
 @keyframes dseg{from{opacity:0;scale:.55}}@keyframes dspin{from{rotate:-110deg}}@media(prefers-reduced-motion:reduce){.dn2.go path,.dn2.go svg{animation:none}}
@@ -178,9 +178,9 @@ textarea{font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--
 <div class="rst" id="rst" hidden><span>Reinstalou o app? Seus dados estão no backup automático.</span><button class="btn" id="rstb">Restaurar</button></div>
 <div class="month"><button class="ib" id="prev" aria-label="Mês anterior">‹</button><h1 id="mname"></h1><button class="ib" id="next" aria-label="Próximo mês">›</button></div>
 <section class="meter">
-<div class="top"><div class="tl"><div class="sh"><div class="lbl">Saldo do mês</div><button class="eye" id="eye" aria-label="Esconder saldo"></button></div>
+<div class="top"><div class="tl"><div class="sh"><div class="lbl">Saldo</div><button class="eye" id="eye" aria-label="Esconder saldo"></button></div>
 <div class="big" id="bal">R$ 0,00</div>
-<div class="bar"><button class="fab rnd minus" id="addout" aria-label="Lançar despesa">−</button><button class="fab rnd plus" id="add" aria-label="Lançar receita">+</button></div></div><button type="button" class="dn2" id="dn2" aria-label="Gastos por categoria"></button></div>
+<div class="bar"><button class="fab rnd minus" id="addout" aria-label="Lançar despesa">−</button><button class="fab rnd plus" id="add" aria-label="Lançar receita">+</button></div></div></div>
 <div class="scale"><i id="used"></i></div>
 <div class="tick"><span id="tk" style="left:0"></span></div>
 <div class="lbl" id="pct"></div>
@@ -217,7 +217,7 @@ textarea{font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--
 <div class="acts"><button type="button" class="btn pri" id="cfx">Fechar</button></div>
 </div></div>
 <button id="isca" hidden></button><div class="shade" id="shade2"><form id="g" autocomplete="off">
-<h3>Deu vontade de comprar?</h3>
+<h3>Novo desejo</h3>
 <label class="f">O que é<input id="gn" maxlength="60" placeholder="Ex.: fone novo, skin, camiseta"></label>
 <label class="f">Preço (R$)<input id="gv" inputmode="decimal" placeholder="0,00"></label>
 <div class="cost" id="gc"></div>
@@ -225,7 +225,6 @@ textarea{font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--
 <div class="verd" id="verd"></div>
 <div class="f">Se for pro baú, prioridade<div class="starin" id="gst" data-v="3"><button type="button" data-k="1" class="on" aria-label="1 estrela">★</button><button type="button" data-k="2" class="on" aria-label="2 estrelas">★</button><button type="button" data-k="3" class="on" aria-label="3 estrelas">★</button><button type="button" data-k="4" class="" aria-label="4 estrelas">★</button><button type="button" data-k="5" class="" aria-label="5 estrelas">★</button></div></div>
 <div class="err" id="gerr"></div>
-<div class="acts"><button type="button" class="btn ok" data-g="esc">Escapei</button><button type="button" class="btn bite" data-g="mor">Mordi</button></div>
 <div class="acts"><button type="button" class="btn pot" data-g="pot">Vou juntar pra ele (vai pro baú)</button></div>
 <div class="acts"><button type="button" class="btn" data-g="">Decido depois</button><button type="button" class="btn" id="gx">Cancelar</button></div>
 </form></div>
@@ -282,12 +281,13 @@ const dur=v=>{const pm=perMin();if(!(pm>0)||!(v>0))return '';let m=Math.round(v/
   let t=m<60?`${m} min`:`${tot} h${mm?' '+mm+' min':''}`;return t+' de trabalho'+(d>=1?`<small>≈ ${d} dia${d>1?'s':''}${hh?' e '+hh+' h':''} de expediente de 8h</small>`:'')};
 const sync=t=>{$('sync').textContent=t;$('sync2').textContent=t};
 
+function saldoAgora(){const hj=new Date(),td=`${hj.getFullYear()}-${pad(hj.getMonth()+1)}-${pad(hj.getDate())}`;let s=0;for(const t of T)if(t.d<=td)s+=t.tp==='in'?t.v:-t.v;return Math.round(s*100)/100}
 function render(){
   const [y,m]=VIEW.split('-');$('mname').textContent=`${MES[m-1]} ${y}`;
   const rows=T.filter(t=>t.d.startsWith(VIEW)).sort((a,b)=>b.d.localeCompare(a.d)||b.c0-a.c0);
   let tin=0,tout=0;const by={};
   for(const t of rows){if(t.tp==='in')tin+=t.v;else{tout+=t.v;by[t.cat]=(by[t.cat]||0)+t.v}}
-  const bal=tin-tout,HB='R$ ••••';$('bal').textContent=HIDE?HB:brl(bal);$('bal').className='big'+(bal<0&&!HIDE?' out':'');
+  const bal=tin-tout,HB='R$ ••••',acc=saldoAgora();$('bal').textContent=HIDE?HB:brl(acc);$('bal').className='big'+(acc<0&&!HIDE?' out':'');
   $('tin').textContent=HIDE?HB:brl(tin);$('tout').textContent=HIDE?HB:brl(tout);
   $('eye').innerHTML=HIDE?EYE_C:EYE_O;$('eye').setAttribute('aria-label',HIDE?'Mostrar saldo':'Esconder saldo');
   $('lsum').textContent=rows.length?rows.length+(rows.length>1?' lançamentos':' lançamento'):'';
@@ -300,12 +300,11 @@ function render(){
   const cmp=ip>0?(ii<ip?`${brl(ip-ii)} a menos que em ${pm}`:ii>ip?`${brl(ii-ip)} a mais que em ${pm}`:`igual a ${pm}`):'';
   $('imp').hidden=!ni;$('imp').innerHTML=ni?`Impulso no mês: <strong>${brl(ii)}</strong> em ${ni} compra${ni>1?'s':''}<small>${Math.round(ii/tout*100)}% das despesas${cmp?' · '+cmp:''}</small>`:`Nenhuma compra por impulso marcada este mês${cmp?'<small>Em '+pm+' foram '+brl(ip)+'</small>':''}`;
   const ie=C.iscas.filter(x=>x.d.startsWith(VIEW)&&x.st==='esc');const se=ie.reduce((a,x)=>a+x.v,0);
-  $('esc').hidden=!ie.length;$('esc').innerHTML=ie.length?`Escapou de ${ie.length} isca${ie.length>1?'s':''}: <strong>${brl(se)}</strong> que ficaram no bolso`:'';
+  $('esc').hidden=true;$('esc').innerHTML=ie.length?`Escapou de ${ie.length} isca${ie.length>1?'s':''}: <strong>${brl(se)}</strong> que ficaram no bolso`:'';
   const pd=C.iscas.filter(x=>!x.st);
-  $('pend').innerHTML=pd.map(x=>`<div><span>${h(x.n||'Sem nome')}<small>${brl(x.v)} · ${dur(x.v).replace(/<small>.*$/,'')}</small></span><button class="mini" data-p="esc" data-id="${h(x.id)}">Escapei</button><button class="mini" data-p="mor" data-id="${h(x.id)}">Mordi</button></div>`).join('');
+  $('pend').innerHTML=pd.map(x=>`<div><span>${h(x.n||'Sem nome')}<small>${brl(x.v)} · ${dur(x.v).replace(/<small>.*$/,'')}</small></span><button class="mini" data-p="pot" data-id="${h(x.id)}">Pro baú</button><button class="mini" data-p="x" data-id="${h(x.id)}" aria-label="Descartar">✕</button></div>`).join('');
   const top=Object.entries(by).sort((a,b)=>b[1]-a[1]);
   const nm=CATS.out.concat(Object.keys(by).filter(c=>!CATS.out.includes(c)));
-  mdonut(by);
   $('cats').innerHTML=nm.map(c=>`<button class="ball${by[c]?'':' z'}" data-c="${h(c)}">${icon(c,'out')}<span>${h(c)}</span><b>${by[c]?brl(by[c]):'—'}</b></button>`).join('');
   if(OPEN)fillBurst(OPEN);
   insights(rows,tin,tout,by);
@@ -323,7 +322,7 @@ function mdonut(by,force){const ent=Object.entries(by).filter(x=>x[1]>0).sort((a
     return `<path d="${ent.length>1?arc(a0,a1,30,48):arc(0,2*Math.PI-.001,30,48)}" fill="${col}" stroke="${col}" stroke-width="3" stroke-linejoin="round" style="--i:${i}"><title>${h(c)}: ${brl(v)}</title></path>`}).join('')}
   el.innerHTML=`<svg viewBox="0 0 100 100">${body}</svg>`;
   if(first||force||S){el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}}
-$('dn2').onclick=()=>mdonut(JSON.parse(DNK.slice(0,DNK.lastIndexOf(']')+1)||'[]').reduce((o,[c,v])=>(o[c]=v,o),{}),true);
+if($('dn2'))$('dn2').onclick=()=>mdonut(JSON.parse(DNK.slice(0,DNK.lastIndexOf(']')+1)||'[]').reduce((o,[c,v])=>(o[c]=v,o),{}),true);
 function fillCats(tp,sel){const L=CATS[tp].concat(sel&&!CATS[tp].includes(sel)?[sel]:[]);if(!L.includes(sel))sel=L[0];
   $('fc').innerHTML=L.map(c=>{const [,col,fg]=cinfo(c,tp);return `<label style="--c:${col};--f:${fg||'#fff'}"><input type="radio" name="cat" value="${h(c)}"${c===sel?' checked':''}>${icon(c,tp)}${h(c)}</label>`}).join('');
   dnOpen(false);donut()}
@@ -404,7 +403,7 @@ $('sal').value=C.sal.toFixed(2).replace('.',',');$('hrs').value=C.hrs;
 $('sal').oninput=()=>{const v=money($('sal').value);if(v>0){C.sal=v;ratesRender();saveC()}};
 $('hrs').oninput=()=>{const v=+$('hrs').value;if(v>0){C.hrs=v;ratesRender();saveC()}};
 const closeG=()=>$('shade2').classList.remove('on');
-$('isca').onclick=()=>{document.querySelectorAll('#qs input').forEach(i=>i.checked=false);$('verd').textContent='';$('verd').className='verd';const so=T.filter(t=>t.d.startsWith(TODAY.slice(0,7))).reduce((a,t)=>a+(t.tp==='in'?t.v:-t.v),0);$('qsob').textContent='Saldo deste mês até agora: '+brl(so);$('gn').value='';$('gv').value='';$('gc').innerHTML='';$('gerr').textContent='';$('shade2').classList.add('on');setTimeout(()=>$('gn').focus(),50)};
+$('isca').onclick=()=>{document.querySelectorAll('#qs input').forEach(i=>i.checked=false);$('verd').textContent='';$('verd').className='verd';const so=saldoAgora();$('qsob').textContent='Seu saldo agora: '+brl(so);$('gn').value='';$('gv').value='';$('gc').innerHTML='';$('gerr').textContent='';$('shade2').classList.add('on');setTimeout(()=>$('gn').focus(),50)};
 const qv=k=>{const i=document.querySelector(`input[name=q${k}]:checked`);return i?+i.value:null};
 const verdict=()=>{const q=qv('quero'),p=qv('posso'),n=qv('preciso');let t='',c='';
   if(p===0){t='Não cabe no bolso agora. Escapa dessa.';c='r'}
@@ -422,7 +421,7 @@ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const v=money($(
   if(x.st==='pot'){if(!x.n){$('gerr').textContent='Coloca o nome pra ir pro baú.';return}C.pote.w.push({id:x.id,n:x.n,price:v,st:+$('gst').dataset.v||3,saved:0,d:TODAY,go:true,c:DARK})}
   C.iscas.push(x);saveC();closeG();VIEW=TODAY.slice(0,7);render();if(POTO)renderPot();if(x.st==='mor')bite(x)});
 $('gst').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;$('gst').dataset.v=k;$('gst').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.k<=k))};
-$('pend').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const x=C.iscas.find(i=>i.id===b.dataset.id);if(!x)return;x.st=b.dataset.p;x.d=TODAY;saveC();render();if(x.st==='mor')bite(x)};
+$('pend').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const x=C.iscas.find(i=>i.id===b.dataset.id);if(!x)return;x.st=b.dataset.p;x.d=TODAY;if(x.st==='pot')C.pote.w.push({id:x.id,n:x.n||'Desejo',price:x.v,st:3,saved:0,d:TODAY,go:true,c:DARK});saveC();render();if(POTO)renderPot()};
 ratesRender();
 const lstp=$('lstp');let LISTO=false,PLACE='Mercado';
 const LCAT={'Mercado':'Mercado','Farmácia':'Saúde'};
@@ -513,8 +512,8 @@ function renderPot(){potMig();const P=C.pote,act=P.w.filter(w=>!w.done);for(cons
   ${P.dep.length>4?`<button class="mini" data-a="mvall" style="margin-top:8px">${MVALL?'Mostrar menos':`Ver todas (${P.dep.length})`}</button>`:''}</div></div></div></section>
   <h2>Desejos</h2>
   ${go.length&&livre>0?`<button class="btn" data-a="split" style="width:100%;margin-bottom:10px">Dividir o livre (${brl(livre)}) pelas estrelas</button>`:''}
-  ${go.map((w,i)=>gcard(w,i,true)).join('')||'<div class="empty">Nenhum desejo ainda. Toca em “Deu vontade?” e responde as 3 perguntas.</div>'}
-  <button class="newg" data-a="isca"><svg class="hook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4" r="1.7"/><path d="M15 5.7V15a5 5 0 0 1-10 0v-4l3 3"/></svg>Deu vontade?</button>
+  ${go.map((w,i)=>gcard(w,i,true)).join('')||'<div class="empty">Nenhum desejo ainda. Toca em “Novo desejo” e responde as 3 perguntas.</div>'}
+  <button class="newg" data-a="isca"><svg class="hook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4" r="1.7"/><path d="M15 5.7V15a5 5 0 0 1-10 0v-4l3 3"/></svg>Novo desejo</button>
   ${ed?`<div class="pcard" id="wform"><b style="font-weight:500">${ed?'Editar desejo':'Novo desejo'}</b>
    <label class="f">O que é<input id="wn" maxlength="60" value="${ed?h(ed.n):''}" placeholder="Ex.: SSD novo, jogo, presente"></label>
    <div class="two"><label class="f">Preço (R$)<input id="wp" inputmode="decimal" value="${ed?mon(ed.price):''}"></label><div class="f">Prioridade<div class="starin" id="wc" data-v="${ed?stw(ed):3}">${[1,2,3,4,5].map(k=>`<button type="button" data-a="star" data-k="${k}" class="${k<=(ed?stw(ed):3)?'on':''}" aria-label="${k} estrela${k>1?'s':''}">★</button>`).join('')}</div></div></div>
