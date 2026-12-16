@@ -151,8 +151,8 @@ textarea{font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--
 #shadeEd{z-index:11}.edh{display:flex;align-items:center;gap:14px}.edh h3{flex:1}#edp .ic,#edp .cdot{width:56px;height:56px;border-radius:16px}#edp .ic svg{width:28px;height:28px}
 .edsw{display:flex;flex-wrap:wrap;gap:10px;padding-top:4px}.edsw button,.edsw label{width:38px;height:38px;border-radius:50%;border:0;background:var(--s);cursor:pointer;padding:0;position:relative;overflow:hidden}.edsw .cur{outline:3px solid var(--ink);outline-offset:2px}
 .edsw label{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}.edsw input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-[data-lp]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.lping{scale:.92;transition:scale 2s linear!important}
-.cts{display:grid;gap:8px}.ctr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--c,var(--line)) 12%,var(--card));border:1.5px solid color-mix(in srgb,var(--c,var(--line)) 45%,var(--line));font-size:16px}.cdot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;display:block}.cdot.im{width:24px;height:24px;border-radius:6px;background:none;object-fit:contain}.ctr.tot{border:0}
+[data-lp]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.lping{scale:.94;transition:scale .5s ease-out!important}
+.cts{display:grid;gap:8px}.ctr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--c,var(--line)) 12%,var(--card));border:1.5px solid color-mix(in srgb,var(--c,var(--line)) 45%,var(--line));font-size:16px}.cdot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;display:block}.cdot.im{width:24px;height:24px;border-radius:6px;background:none;object-fit:contain}.ctr.tot{border:0}.ctr .ceye{display:grid;place-items:center;margin:-8px -8px -8px 0}.ctr .ceye svg{width:20px;height:20px}.ctr.off{opacity:.55}.ctr.off b{text-decoration:line-through}
 .ctpick{display:flex;flex-wrap:wrap;gap:8px}.ctpick label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,var(--card));border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));color:var(--ink);font:500 15px Geist,system-ui,sans-serif;cursor:pointer}
 .ctpick input{position:absolute;opacity:0;pointer-events:none}.ctpick label:has(input:checked){background:color-mix(in srgb,var(--c) 26%,var(--card));border:2.5px solid var(--c)}.ctpick label:has(input:focus-visible){outline:2px solid var(--or)}.ctr span{flex:1;font-weight:500}.ctr b{font-weight:600;white-space:nowrap}.ctr input{width:46%;min-height:42px;padding:8px 10px;text-align:right}
 .ctr.tot{background:none;border-top:1px solid var(--line);border-radius:0;padding-top:14px}.ctr .x{width:36px;height:36px;border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer}
@@ -219,6 +219,7 @@ textarea{font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--
 <div class="edh"><span id="edp"></span><h3 id="edt"></h3></div>
 <div class="f">Cor<div class="edsw" id="edsw"></div></div>
 <div class="acts"><button class="btn" data-e="img">Trocar ícone (PNG)</button><button class="btn" data-e="reset">Voltar ao padrão</button></div>
+<div class="acts" id="eddelw"></div>
 <div class="acts"><button class="btn pri" data-e="ok">Pronto</button></div>
 </div></div>
 <div class="shade" id="shadeCt"><div class="sheet" role="dialog" aria-label="Contas">
@@ -311,7 +312,7 @@ function contas(){if(!Array.isArray(C.contas)||!C.contas.length)C.contas=[{id:'c
 const CTPAL=['#3d9bff','#ff4c7b','#22c7d6','#ffd23f','#ff5ad1','#c6f432','#6a5cff','#ff8a3d'];const ctCol=c=>cust('c:'+c.id).c||c.c||CTPAL[contas().indexOf(c)%CTPAL.length];const ctIc=c=>{const im=cimg('c:'+c.id);return im?`<img class="cdot im" src="${im}" alt="">`:'<i class="cdot"></i>'};
 const ctOf=t=>t.ct||'carteira';const ctName=id=>(contas().find(c=>c.id===id)||{n:'Carteira'}).n;
 function saldoConta(id){const td=hoje();let s=0;for(const t of T)if(t.d<=td&&ctOf(t)===id)s+=sv(t);return Math.round(s*100)/100}
-function saldoAgora(){const td=hoje();let s=0;for(const t of T)if(t.d<=td)s+=sv(t);return Math.round(s*100)/100}
+function saldoAgora(){const td=hoje(),off=new Set(contas().filter(c=>c.off).map(c=>c.id));let s=0;for(const t of T)if(t.d<=td&&!off.has(ctOf(t)))s+=sv(t);return Math.round(s*100)/100}
 function render(){
   const [y,m]=VIEW.split('-');$('mname').textContent=`${MES[m-1]} ${y}`;
   const rows=T.filter(t=>t.d.startsWith(VIEW)).sort((a,b)=>b.d.localeCompare(a.d)||b.c0-a.c0);
@@ -661,6 +662,7 @@ function edCol(){const k=EDK;if(k.startsWith('c:')){const c=contas().find(x=>'c:
 function openEd(k,n){EDK=k;EDN=n;renderEd();$('shadeEd').classList.add('on')}
 function renderEd(){const k=EDK,col=edCol(),im=cimg(k);$('edt').textContent=EDN;
   $('edp').innerHTML=k.startsWith('c:')?(im?`<span class="ic" style="--c:${col}"><img src="${im}" alt=""></span>`:`<span class="ic" style="--c:${col}"></span>`):icon(k.slice(2),k[0]==='i'?'in':'out');
+  {const id=k.startsWith('c:')?k.slice(2):null,ok=id&&contas().length>1&&saldoConta(id)===0&&!T.some(t=>ctOf(t)===id);$('eddelw').innerHTML=ok?`<button class="btn del" data-e="del" style="flex:1">${TRASH}Apagar conta</button>`:'';}
   $('edsw').innerHTML=EDPAL.map(c=>`<button type="button" data-sw="${c}" style="--s:${c}" class="${c.toLowerCase()===String(col).toLowerCase()?'cur':''}" aria-label="Cor ${c}"></button>`).join('')+`<label aria-label="Outra cor"><input type="color" id="edcol" value="${/^#[0-9a-f]{6}$/i.test(col)?col:'#ff4c7b'}"></label>`}
 function setCust(k,o){C.cust=C.cust||{};C.cust[k]=Object.assign({},C.cust[k],o);if(!C.cust[k].c)delete C.cust[k];saveC();afterCust()}
 function afterCust(){render();if(OPEN)fillBurst(OPEN);if($('shadeCt').classList.contains('on'))renderCt();if($('shadeEd').classList.contains('on'))renderEd()}
@@ -668,12 +670,13 @@ $('shadeEd').onclick=e=>{if(e.target.id==='shadeEd'){$('shadeEd').classList.remo
   const sw=e.target.closest('[data-sw]');if(sw){setCust(EDK,{c:sw.dataset.sw});return}
   const b=e.target.closest('[data-e]');if(!b)return;const a=b.dataset.e;
   if(a==='ok'){$('shadeEd').classList.remove('on');return}
+  if(a==='del'){if(!b.dataset.arm){b.dataset.arm=1;b.innerHTML=TRASH+'Toca de novo pra apagar';return}const id=EDK.slice(2);C.contas=contas().filter(c=>c.id!==id);if(C.cust)delete C.cust[EDK];delete IM['ic:'+EDK];saveIM();saveC();$('shadeEd').classList.remove('on');afterCust();return}
   if(a==='img'){IMGFOR='ic:'+EDK;imgIn.click();return}
   if(a==='reset'){if(C.cust)delete C.cust[EDK];delete IM['ic:'+EDK];saveIM();saveC();afterCust()}};
 $('shadeEd').addEventListener('change',e=>{if(e.target.id==='edcol')setCust(EDK,{c:e.target.value})});
 {let LT=null,LEL=null,LDONE=false;
-  document.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-lp]');if(!el)return;LEL=el;LDONE=false;el.classList.add('lping');
-    LT=setTimeout(()=>{LDONE=true;el.classList.remove('lping');try{navigator.vibrate&&navigator.vibrate(25)}catch(x){}openEd(el.dataset.lp,el.dataset.ln)},2000)});
+  document.addEventListener('pointerdown',e=>{if(e.target.closest('[data-nolp]'))return;const el=e.target.closest('[data-lp]');if(!el)return;LEL=el;LDONE=false;el.classList.add('lping');
+    LT=setTimeout(()=>{LDONE=true;el.classList.remove('lping');try{navigator.vibrate&&navigator.vibrate(25)}catch(x){}openEd(el.dataset.lp,el.dataset.ln)},500)});
   const stop=()=>{clearTimeout(LT);if(LEL)LEL.classList.remove('lping')};
   ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,stop));document.addEventListener('pointermove',e=>{if(LEL&&!LEL.contains(e.target))stop()});
   document.addEventListener('click',e=>{if(LDONE&&e.target.closest('[data-lp]')){LDONE=false;e.preventDefault();e.stopPropagation()}},true);
@@ -682,13 +685,13 @@ const AJI='<span class="ic" style="--c:#a49aa0" aria-hidden="true"><svg viewBox=
 let CTED=false,CTADD=false;
 function openCt(ed){CTED=!!ed;CTADD=false;renderCt();$('shadeCt').classList.add('on')}
 function renderCt(){const cs=contas(),HB='R$ ••••';$('ctt').textContent=CTED?'Ajustar saldo das contas':'Onde está seu dinheiro';$('cterr').textContent='';
-  $('cts').innerHTML=cs.map(c=>{const v=saldoConta(c.id);return CTED?`<div class="ctr" style="--c:${ctCol(c)}">${ctIc(c)}<span>${h(c.n)}</span><input inputmode="decimal" data-ct="${h(c.id)}" value="${v.toFixed(2).replace('.',',')}">${v===0&&!T.some(t=>ctOf(t)===c.id)&&cs.length>1?`<button class="x" data-ctdel="${h(c.id)}" aria-label="Apagar conta">✕</button>`:''}</div>`:`<div class="ctr" data-lp="${h('c:'+c.id)}" data-ln="${h(c.n)}" style="--c:${ctCol(c)}">${ctIc(c)}<span>${h(c.n)}</span><b class="${v<0?'out':''}">${HIDE?HB:brl(v)}</b></div>`}).join('')
-   +(CTED?'':`<div class="lbl">Segura uma conta por 2 segundos pra mudar a cor ou o ícone.</div><div class="ctr tot"><span>Total</span><b>${HIDE?HB:brl(saldoAgora())}</b></div>`)
+  $('cts').innerHTML=cs.map(c=>{const v=saldoConta(c.id);return CTED?`<div class="ctr" style="--c:${ctCol(c)}">${ctIc(c)}<span>${h(c.n)}</span><input inputmode="decimal" data-ct="${h(c.id)}" value="${v.toFixed(2).replace('.',',')}"></div>`:`<div class="ctr${c.off&&!CTED?' off':''}" data-lp="${h('c:'+c.id)}" data-ln="${h(c.n)}" style="--c:${ctCol(c)}">${ctIc(c)}<span>${h(c.n)}</span><b class="${v<0?'out':''}">${HIDE?HB:brl(v)}</b><button class="x ceye" data-nolp data-cteye="${h(c.id)}" aria-label="${c.off?'Somar no saldo':'Tirar do saldo'}">${c.off?EYE_C:EYE_O}</button></div>`}).join('')
+   +(CTED?'':`<div class="lbl">Segura uma conta pra mudar cor ou ícone. O olhinho tira ou põe a conta na soma do saldo.</div><div class="ctr tot"><span>Total</span><b>${HIDE?HB:brl(saldoAgora())}</b></div>`)
    +(CTADD?`<div class="ctadd"><input id="ctn" maxlength="30" placeholder="Ex.: Caixa, PicPay, Poupança"><button class="btn pri" data-ca="addok">Criar</button></div>`:'');
   $('ctacts').innerHTML=CTED?`<button class="btn" data-ca="close">Cancelar</button><button class="btn pri" data-ca="save">Salvar ajustes</button>`:`<button class="btn" data-ca="add">+ Outro lugar</button><button class="btn" data-ca="edit">Ajustar</button><button class="btn pri" data-ca="close">Fechar</button>`;
   if(CTADD)setTimeout(()=>$('ctn').focus(),50)}
 $('shadeCt').onclick=e=>{if(e.target.id==='shadeCt'){$('shadeCt').classList.remove('on');return}
-  const d=e.target.closest('[data-ctdel]');if(d){C.contas=contas().filter(c=>c.id!==d.dataset.ctdel);saveC();renderCt();return}
+  const ey=e.target.closest('[data-cteye]');if(ey){const c=contas().find(x=>x.id===ey.dataset.cteye);if(c){c.off=!c.off;if(!c.off)delete c.off;saveC();render();renderCt()}return}
   const b=e.target.closest('[data-ca]');if(!b)return;const a=b.dataset.ca;
   if(a==='close'){$('shadeCt').classList.remove('on');return}
   if(a==='add'){CTADD=!CTADD;renderCt();return}
