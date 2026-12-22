@@ -164,6 +164,7 @@ textarea{font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--
 .gimg{width:96px;height:84px;border:0;background:none;padding:0;display:block;cursor:pointer;border-radius:14px;overflow:hidden;align-self:center;position:relative}.gimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:14px;filter:drop-shadow(0 4px 6px #0002)}.gimg{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}.gimg.pick{transform:scale(.9);outline:3px dashed var(--b);outline-offset:-3px}
 .gimg .gplus{margin:14px auto 0}
 .addm{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1b1b1b;font:400 28px/1 Geist,system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 #0003}.addm:active{scale:.92}
+.qadd .lplus{font-size:26px;font-weight:400;padding:0 18px;line-height:1}.qadd .lbr{padding:0 12px;display:grid;place-items:center}.qadd .lbr svg{width:20px;height:20px}.qadd .lbr.on{background:#ff4c7b;color:#fff;border-color:transparent}
 .gplus{width:56px;height:56px;border-radius:50%;border:2px dashed var(--h);color:var(--h);display:grid;place-items:center;font-size:30px;line-height:1}
 .gcard>*{min-width:0}.gbody{cursor:pointer;display:grid;align-content:center;gap:10px}.gtop{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.gtop b{font-weight:500;font-size:19px;overflow-wrap:anywhere}.gtop>span{color:var(--h);font-weight:500;white-space:nowrap}
 .gbar2{height:6px;border-radius:3px;background:color-mix(in srgb,var(--h) 25%,transparent)}.gbar2 i{display:block;height:100%;border-radius:3px;background:var(--h);transition:width .4s}
@@ -462,7 +463,7 @@ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const v=money($(
 $('gst').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;$('gst').dataset.v=k;$('gst').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.k<=k))};
 $('pend').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const x=C.iscas.find(i=>i.id===b.dataset.id);if(!x)return;x.st=b.dataset.p;x.d=TODAY;if(x.st==='pot')C.pote.w.push({id:x.id,n:x.n||'Desejo',price:x.v,st:3,saved:0,d:TODAY,go:true,c:DARK});saveC();render();if(POTO)renderPot()};
 ratesRender();
-const lstp=$('lstp');let LISTO=false,PLACE='Mercado';
+const lstp=$('lstp');let LISTO=false,PLACE='Mercado',LDEL=false;
 const LCAT={'Mercado':'Mercado','Farmácia':'Saúde'};
 function badge(){const n=C.lista.items.filter(i=>!i.ok).length;$('lbadge').hidden=!n;$('lbadge').textContent=n}
 function renderList(focus){const L=C.lista;if(!L.places.includes(PLACE))PLACE=L.places[0];const its=L.items.filter(i=>i.p===PLACE).sort((a,b)=>a.ok-b.ok||a.t-b.t);
@@ -470,9 +471,9 @@ function renderList(focus){const L=C.lista;if(!L.places.includes(PLACE))PLACE=L.
   const done=its.filter(i=>i.ok).length;
   $('lstc').innerHTML=`<div class="pbig"><span class="lstb" aria-hidden="true" style="width:64px;height:64px">${$('lstb').querySelector('svg').outerHTML}</span><h3>Lista de compras</h3><button class="ib" id="lx" aria-label="Fechar">✕</button></div>
   <div class="chips">${L.places.map(p=>{const n=L.items.filter(i=>i.p===p&&!i.ok).length;return `<button class="chip${p===PLACE?' on':''}" data-pl="${h(p)}">${h(p)}${n?`<small>${n}</small>`:''}</button>`}).join('')}<button class="chip" id="lnew">+ Lugar</button></div>
-  <form class="qadd" id="lq" autocomplete="off"><input id="li" maxlength="60" placeholder="Adicionar em ${h(PLACE)}…" enterkeyhint="done"><button class="btn pri">Pôr</button></form>
+  <form class="qadd" id="lq" autocomplete="off"><input id="li" maxlength="60" placeholder="Adicionar em ${h(PLACE)}…" enterkeyhint="done"><button class="btn pri lplus" aria-label="Adicionar">+</button><button type="button" class="btn lbr${LDEL?' on':''}" id="ldel" aria-label="Apagar itens">${BRUSH}</button></form>
   <div class="err" id="lerr"></div>
-  <div class="items">${its.map(i=>`<div class="it${i.ok?' ok':''}"><input type="checkbox" id="c_${h(i.id)}" data-ck="${h(i.id)}"${i.ok?' checked':''}><label for="c_${h(i.id)}">${h(i.n)}</label><button class="x" data-rm="${h(i.id)}" aria-label="Tirar da lista">✕</button></div>`).join('')||'<div class="empty">Nada pra comprar aqui. Anota assim que lembrar, antes que a memória fuja.</div>'}</div>
+  <div class="items">${its.map(i=>`<div class="it${i.ok?' ok':''}"><input type="checkbox" id="c_${h(i.id)}" data-ck="${h(i.id)}"${i.ok?' checked':''}><label for="c_${h(i.id)}">${h(i.n)}</label>${LDEL?'':'<!--'}<button class="x" data-rm="${h(i.id)}" aria-label="Tirar da lista">✕</button>${LDEL?'':'-->'}</div>`).join('')||'<div class="empty">Nada pra comprar aqui. Anota assim que lembrar, antes que a memória fuja.</div>'}</div>
   ${sug.length?`<div class="lbl" style="margin-bottom:6px">Costuma comprar aqui (toca pra pôr na lista):</div><div class="sug">${sug.map(n=>`<button data-sg="${h(n)}">+ ${h(n)}</button>`).join('')}</div>`:''}
   ${done?`<div class="acts"><button class="btn" id="lclr">Limpar os ${done} riscados</button><button class="btn pri" id="lpay">Terminei, lançar gasto</button></div>`:''}`;
   badge();if(focus)$('li').focus()}
@@ -480,7 +481,7 @@ const addItem=n=>{n=n.trim();if(!n)return false;const L=C.lista;if(L.items.some(
   L.items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),n,p:PLACE,ok:false,t:Date.now()});const H=(L.hist[PLACE]=(L.hist[PLACE]||[]).filter(x=>x.toLowerCase()!==n.toLowerCase()));H.unshift(n);H.length=Math.min(H.length,40);saveC();return true};
 $('lstb').onclick=()=>{const r=$('lstb').getBoundingClientRect();lstp.style.setProperty('--x',r.left+r.width/2+'px');lstp.style.setProperty('--y',r.top+r.height/2+'px');
   LISTO=true;renderList();lstp.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>requestAnimationFrame(()=>lstp.classList.add('on')))};
-const closeL=()=>{if(!LISTO)return;LISTO=false;lstp.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{if(!LISTO)lstp.hidden=true},matchMedia('(prefers-reduced-motion: reduce)').matches?0:450)};
+const closeL=()=>{if(!LISTO)return;LISTO=false;LDEL=false;lstp.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{if(!LISTO)lstp.hidden=true},matchMedia('(prefers-reduced-motion: reduce)').matches?0:450)};
 lstp.addEventListener('submit',e=>{if(e.target.id!=='lq')return;e.preventDefault();if(addItem($('li').value))renderList(true)});
 lstp.addEventListener('change',e=>{const id=e.target.dataset.ck;if(!id)return;const i=C.lista.items.find(x=>x.id===id);if(i){i.ok=e.target.checked;saveC();renderList()}});
 {let DT=null,DG=null,DM=false;
@@ -492,6 +493,7 @@ lstp.addEventListener('change',e=>{const id=e.target.dataset.ck;if(!id)return;co
 lstp.onclick=e=>{const t=e.target,L=C.lista;if(t.closest('#lx'))return closeL();if(lstp.dataset.nocl&&t.closest('[data-pl]')){delete lstp.dataset.nocl;return}delete lstp.dataset.nocl;
   const pl=t.closest('[data-pl]');if(pl){PLACE=pl.dataset.pl;renderList();return}
   if(t.id==='lnew'){const f=$('lq');f.innerHTML='<input id="lpn" maxlength="30" placeholder="Nome do lugar (ex.: Pet shop)"><button class="btn pri">Criar</button>';f.id='lpf';$('lpn').focus();return}
+  if(t.closest('#ldel')){LDEL=!LDEL;renderList();return}
   const rm=t.closest('[data-rm]');if(rm){L.items=L.items.filter(x=>x.id!==rm.dataset.rm);saveC();renderList();return}
   const sg=t.closest('[data-sg]');if(sg){if(addItem(sg.dataset.sg))renderList();return}
   if(t.id==='lclr'){L.items=L.items.filter(x=>!(x.p===PLACE&&x.ok));saveC();renderList();return}
